@@ -295,3 +295,17 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.65);padding:40px 0;font-
 .dk-card details{margin-top:8px}
 .dk-card summary{cursor:pointer;color:var(--blue);font-weight:600}
 .dk-req{margin-top:8px;font-size:14px;color:var(--muted);line-height:1.55}
+/* Результати */
+.rs-count{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.rs-count div{background:var(--navy);color:#fff;border-radius:16px;padding:18px}
+.rs-count b{display:block;font-size:34px;color:var(--gold-2);line-height:1}
+.rs-count span{font-size:14px;opacity:.9}
+.rs-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.rs-tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
+.rs-tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rs-badge{display:inline-block;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;margin:4px 0 6px}
+.rs-ok{border-left:5px solid #2E7D4F}.rs-ok .rs-badge{background:#E3F3E8;color:#1F5E3A}
+.rs-warn{border-left:5px solid var(--gold)}.rs-warn .rs-badge{background:#F6ECD3;color:#7A5A12}
+.rs-bad{border-left:5px solid var(--red)}.rs-bad .rs-badge{background:#F6E1E5;color:var(--red-2)}
+.rs-wait{border-left:5px solid var(--blue)}.rs-wait .rs-badge{background:#E4ECF8;color:var(--navy)}
+.rs-follow{font-size:14px;color:var(--muted)}

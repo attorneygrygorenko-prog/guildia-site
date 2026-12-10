@@ -89,7 +89,7 @@ def render(file, title, desc, body, extra_head="", og_type="website", og_image=N
 <footer>
   <div class="wrap foot">
     <a class="brand" href="index.html"><img src="assets/emblem.png" alt="" style="width:30px"><span><b>Південна</b><small>правозахисна гільдія</small></span></a>
-    <span>ГО «Південна правозахисна гільдія» · запис у Реєстрі № 1449660 від 29.10.2015 · <a href="{TG_CHANNEL}" target="_blank" rel="noopener">Telegram</a> · <a href="dokumenty.html">Документи від влади</a> · <a href="movchun.html">Пан Мовчун</a> · <a href="privatnist.html">Персональні дані</a> · © <span id="y">2026</span></span>
+    <span>ГО «Південна правозахисна гільдія» · запис у Реєстрі № 1449660 від 29.10.2015 · <a href="{TG_CHANNEL}" target="_blank" rel="noopener">Telegram</a> · <a href="rezultaty.html">Результати</a> · <a href="dokumenty.html">Документи від влади</a> · <a href="movchun.html">Пан Мовчун</a> · <a href="privatnist.html">Персональні дані</a> · © <span id="y">2026</span></span>
   </div>
 </footer>
 <script src="assets/main.js"></script>
@@ -99,6 +99,7 @@ def render(file, title, desc, body, extra_head="", og_type="website", og_image=N
 <script src="assets/stats.js"></script>
 <script src="assets/movchun.js"></script>
 <script src="assets/docs.js"></script>
+<script src="assets/results.js"></script>
 <script src="assets/mascot.js" defer></script>
 </body>
 </html>
@@ -148,6 +149,12 @@ render("movchun.html", "Пан Мовчун: хто не відповідає г
        page_hero("Пан Мовчун", "Громадський контроль", "Пан Мовчун: хто мовчить у відповідь",
                  "Органи влади, які не відповіли гільдії у строк, встановлений законом. Оновлюється автоматично.")
        + P("movchun"))
+
+render("rezultaty.html", "Результати: що відповіла влада",
+       "Усі запити ГО «Південна правозахисна гільдія» до органів влади Одеси і що з ними сталося: відповіли, відмовили, змовчали.",
+       page_hero("Результати", "Громадський контроль", "Що відповіла влада",
+                 "Кожен наш запит — і його доля: відповідь, відмова, скарга або мовчання.")
+       + P("rezultaty"))
 
 render("dokumenty.html", "Документи від влади",
        "Оригінали відповідей органів влади Одеси на запити ГО «Південна правозахисна гільдія»: договори, кошториси, протоколи — без персональних даних.",
