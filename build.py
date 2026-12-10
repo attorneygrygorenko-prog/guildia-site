@@ -89,7 +89,7 @@ def render(file, title, desc, body, extra_head="", og_type="website", og_image=N
 <footer>
   <div class="wrap foot">
     <a class="brand" href="index.html"><img src="assets/emblem.png" alt="" style="width:30px"><span><b>Південна</b><small>правозахисна гільдія</small></span></a>
-    <span>ГО «Південна правозахисна гільдія» · запис у Реєстрі № 1449660 від 29.10.2015 · <a href="{TG_CHANNEL}" target="_blank" rel="noopener">Telegram</a> · <a href="movchun.html">Пан Мовчун</a> · <a href="privatnist.html">Персональні дані</a> · © <span id="y">2026</span></span>
+    <span>ГО «Південна правозахисна гільдія» · запис у Реєстрі № 1449660 від 29.10.2015 · <a href="{TG_CHANNEL}" target="_blank" rel="noopener">Telegram</a> · <a href="dokumenty.html">Документи від влади</a> · <a href="movchun.html">Пан Мовчун</a> · <a href="privatnist.html">Персональні дані</a> · © <span id="y">2026</span></span>
   </div>
 </footer>
 <script src="assets/main.js"></script>
@@ -98,6 +98,7 @@ def render(file, title, desc, body, extra_head="", og_type="website", og_image=N
 <script src="assets/investigations.js"></script>
 <script src="assets/stats.js"></script>
 <script src="assets/movchun.js"></script>
+<script src="assets/docs.js"></script>
 <script src="assets/mascot.js" defer></script>
 </body>
 </html>
@@ -147,6 +148,12 @@ render("movchun.html", "Пан Мовчун: хто не відповідає г
        page_hero("Пан Мовчун", "Громадський контроль", "Пан Мовчун: хто мовчить у відповідь",
                  "Органи влади, які не відповіли гільдії у строк, встановлений законом. Оновлюється автоматично.")
        + P("movchun"))
+
+render("dokumenty.html", "Документи від влади",
+       "Оригінали відповідей органів влади Одеси на запити ГО «Південна правозахисна гільдія»: договори, кошториси, протоколи — без персональних даних.",
+       page_hero("Документи від влади", "Відкриті документи", "Документи від влади",
+                 "Що насправді відповідають чиновники — оригінали листів і документів, отриманих гільдією за запитами.")
+       + P("dokumenty"))
 
 render("privatnist.html", "Політика обробки персональних даних",
        "Як ГО «Південна правозахисна гільдія» обробляє персональні дані заявників відповідно до Закону України «Про захист персональних даних».",
