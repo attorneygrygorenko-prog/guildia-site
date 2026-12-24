@@ -9,22 +9,22 @@ SITE_URL = "https://guildia.od.ua/"
 TG_CHANNEL = "https://t.me/yurist_na_antidepresantah"
 
 NAV = [("index.html", "Головна"), ("pro-nas.html", "Про нас"), ("diialnist.html", "Діяльність"), ("novyny.html", "Новини"), ("zvity.html", "Розслідування"),
-       ("holova.html", "Голова"), ("dopomoha.html", "Допомога"), ("kontakty.html", "Контакти")]
+       ("dopomoha.html", "Допомога"), ("kontakty.html", "Контакти")]
 
 JSONLD = """<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NGO","name":"ГО «Південна правозахисна гільдія»",
  "alternateName":"Південна правозахисна гільдія","foundingDate":"2015-10-27","areaServed":"Південь України",
  "email":"guildia.odessa@gmail.com","url":"%s","logo":"%sassets/emblem.png",
  "address":{"@type":"PostalAddress","streetAddress":"вул. Бугаївська, 21, офіс 701","addressLocality":"Одеса","postalCode":"65007","addressCountry":"UA"},
- "founder":{"@type":"Person","name":"Юрій Григоренко","jobTitle":"Голова організації, юрист-правозахисник, антикорупціонер","url":"%sholova.html"},
+ "founder":{"@type":"Person","name":"Юрій Григоренко","jobTitle":"Голова організації, юрист-правозахисник, антикорупціонер","url":"%spro-nas.html#holova"},
  "sameAs":["%s"]}
 </script>""" % (SITE_URL, SITE_URL, SITE_URL, TG_CHANNEL)
 
 PERSON_LD = """<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Юрій Григоренко","jobTitle":"Юрист-правозахисник, антикорупціонер, голова ГО «Південна правозахисна гільдія»","image":"%sassets/hryhorenko.jpg",
+{"@context":"https://schema.org","@type":"Person","name":"Юрій Григоренко","jobTitle":"Юрист-правозахисник, антикорупціонер, голова ГО «Південна правозахисна гільдія»","image":"%sassets/hryhorenko-portret.jpg",
  "worksFor":{"@type":"NGO","name":"ГО «Південна правозахисна гільдія»"},"memberOf":{"@type":"Organization","name":"Національна асоціація адвокатів України"},
  "award":["Нагрудний знак «Захисник адвокатури України» (2022)","Почесна відзнака НААУ (2019)","Кращий молодий адвокат України (2017)"],
- "url":"%sholova.html"}
+ "url":"%spro-nas.html#holova"}
 </script>""" % (SITE_URL, SITE_URL)
 
 
@@ -121,10 +121,10 @@ render("index.html", "Південна правозахисна гільдія �
        hero + P("home-stats") + P("home-about") + P("home-news") + directions_home + P("home-leader") + P("help") + P("join"), JSONLD)
 
 render("pro-nas.html", "Про нас",
-       "Місія, цінності, партнери та статутні документи ГО «Південна правозахисна гільдія».",
+       "Місія, засновники й голова ГО «Південна правозахисна гільдія» Юрій Григоренко, партнери та статутні документи.",
        page_hero("Про нас", "Про гільдію", "Об’єднання правозахисників, які не мовчать",
                  "З 2015 року ми працюємо на Півдні України заради правової держави, відкритого правосуддя та захисту людини.")
-       + P("mission") + P("founders") + P("partners") + P("statut"))
+       + P("mission") + P("founders") + P("leader") + P("timeline") + P("partners") + P("statut"), PERSON_LD)
 
 render("diialnist.html", "Діяльність",
        "Напрями діяльності та проєкти гільдії: СУД[о]СКОП, «Відкритий суд», моніторинг пенітенціарних установ, доступ до публічної інформації.",
@@ -168,11 +168,18 @@ render("privatnist.html", "Політика обробки персональн�
                  "Ваші дані потрібні лише для розгляду звернення й захисту ваших прав. Ось як ми з ними поводимося.")
        + P("privacy"))
 
-render("holova.html", "Юрій Григоренко — голова гільдії",
-       "Юрій Григоренко — юрист-правозахисник, антикорупціонер, громадський активіст, засновник і голова ГО «Південна правозахисна гільдія», заступник голови комітету НААУ, кращий молодий адвокат України 2017 року.",
-       page_hero("Голова", "Голова організації", "Юрій Григоренко",
-                 "Юрист-правозахисник, антикорупціонер і громадський активіст, засновник гільдії, представник української адвокатури на міжнародному рівні.")
-       + P("leader").replace("<h2>Юрій Григоренко</h2>", "<h2>Досвід і позиція</h2>") + P("timeline"), PERSON_LD)
+# «Голова» тепер частина сторінки «Про нас»; стара адреса переспрямовує (на неї ведуть зовнішні посилання)
+(ROOT / "holova.html").write_text(f"""<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Юрій Григоренко — голова гільдії</title>
+<link rel="canonical" href="{SITE_URL}pro-nas.html">
+<meta http-equiv="refresh" content="0; url=pro-nas.html#holova">
+</head>
+<body><p>Сторінку перенесено: <a href="pro-nas.html#holova">Юрій Григоренко — голова гільдії</a></p></body>
+</html>
+""", encoding="utf-8")
 
 render("dopomoha.html", "Правова допомога",
        "Як отримати правову допомогу від ГО «Південна правозахисна гільдія»: звернення, Telegram-бот, відповіді на часті питання.",
