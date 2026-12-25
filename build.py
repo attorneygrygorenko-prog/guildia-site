@@ -7,6 +7,7 @@ ROOT = Path(__file__).parent
 P = lambda name: (ROOT / "pages" / f"_{name}.html").read_text(encoding="utf-8")
 SITE_URL = "https://guildia.od.ua/"
 TG_CHANNEL = "https://t.me/yurist_na_antidepresantah"
+FACEBOOK = "https://www.facebook.com/guildia.od.ua"
 
 # Коди підтвердження власника сайту: verify.json {"google": "...", "bing": "..."} (відкриті, не секретні)
 try:
@@ -24,8 +25,8 @@ JSONLD = """<script type="application/ld+json">
  "email":"guildia.odessa@gmail.com","url":"%s","logo":"%sassets/emblem.png",
  "address":{"@type":"PostalAddress","streetAddress":"вул. Бугаївська, 21, офіс 701","addressLocality":"Одеса","postalCode":"65007","addressCountry":"UA"},
  "founder":{"@type":"Person","name":"Юрій Григоренко","jobTitle":"Голова організації, юрист-правозахисник, антикорупціонер","url":"%spro-nas.html#holova"},
- "sameAs":["%s"]}
-</script>""" % (SITE_URL, SITE_URL, SITE_URL, TG_CHANNEL)
+ "sameAs":["%s","%s"]}
+</script>""" % (SITE_URL, SITE_URL, SITE_URL, TG_CHANNEL, FACEBOOK)
 
 PERSON_LD = """<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Юрій Григоренко","jobTitle":"Юрист-правозахисник, антикорупціонер, голова ГО «Південна правозахисна гільдія»","image":"%sassets/hryhorenko-portret.jpg",
@@ -97,7 +98,7 @@ def render(file, title, desc, body, extra_head="", og_type="website", og_image=N
 <footer>
   <div class="wrap foot">
     <a class="brand" href="index.html"><img src="assets/emblem.png" alt="" style="width:30px"><span><b>Південна</b><small>правозахисна гільдія</small></span></a>
-    <span>ГО «Південна правозахисна гільдія» · запис у Реєстрі № 1449660 від 29.10.2015 · <a href="{TG_CHANNEL}" target="_blank" rel="noopener">Telegram</a> · <a href="rezultaty.html">Результати</a> · <a href="dokumenty.html">Документи від влади</a> · <a href="movchun.html">Пан Мовчун</a> · <a href="porady.html">Поради</a> · <a href="arkhiv.html">Архів новин</a> · <a href="privatnist.html">Персональні дані</a> · © <span id="y">2026</span></span>
+    <span>ГО «Південна правозахисна гільдія» · запис у Реєстрі № 1449660 від 29.10.2015 · <a href="{TG_CHANNEL}" target="_blank" rel="noopener">Telegram</a> · <a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a> · <a href="rezultaty.html">Результати</a> · <a href="dokumenty.html">Документи від влади</a> · <a href="movchun.html">Пан Мовчун</a> · <a href="porady.html">Поради</a> · <a href="arkhiv.html">Архів новин</a> · <a href="privatnist.html">Персональні дані</a> · © <span id="y">2026</span></span>
   </div>
 </footer>
 <script src="assets/main.js"></script>
