@@ -8,7 +8,7 @@
     el.innerHTML = items.length ? items.map(r => `
       <article class="report">
         <div class="report-head"><span class="news-badge" style="background:var(--navy)">${esc(r.period)}</span></div>
-        <div class="report-stats">${Object.entries(r.stats || {}).map(([k, v]) =>
+        <div class="report-stats">${Object.entries(r.stats || {}).filter(([k, v]) => v > 0 || !k.startsWith('звернень громадян')).map(([k, v]) =>
           `<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>
         <div class="news-body"><p>${safe(r.html)}</p></div>
         ${r.tg ? `<div class="news-links"><a href="${esc(r.tg)}" target="_blank" rel="noopener">Звіт у Telegram →</a></div>` : ''}

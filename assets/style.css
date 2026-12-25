@@ -57,6 +57,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,29,63,.92);backdrop-f
 .stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(48px,7vw,88px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r) var(--r) 0 0;backdrop-filter:blur(6px)}
 .stat{padding:26px 24px;border-right:1px solid rgba(255,255,255,.1)}
 .stat:last-child{border-right:0}
+[data-stats] .stat{flex:1 1 max(30%,140px)}
 .stat b{display:block;font-family:Unbounded;font-size:clamp(28px,3.4vw,42px);color:var(--gold-2)}
 .stat span{font-size:14px;color:rgba(255,255,255,.75)}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-emblem{order:-1;width:180px}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.1)}}
