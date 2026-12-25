@@ -26,7 +26,7 @@
         <details class="inv-src"><summary>Джерела (${(x.sources || []).length})</summary>
           <ol>${(x.sources || []).map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a></li>`).join('')}</ol></details>
         ${shareBar(x.tg || location.href, x.title)}
-        ${x.tg ? `<div class="news-links"><a href="${esc(x.tg)}" target="_blank" rel="noopener">Обговорити в Telegram →</a></div>` : ''}
+        <div class="news-links">${x.url ? `<a href="${esc(x.url)}">Окрема сторінка</a>` : ''}${x.tg ? ` <a href="${esc(x.tg)}" target="_blank" rel="noopener">Обговорити в Telegram →</a>` : ''}</div>
       </article>`).join('')
       : '<p class="news-empty">Перші розслідування гільдії з’являться тут найближчим часом.</p>';
   });

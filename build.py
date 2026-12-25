@@ -8,6 +8,13 @@ P = lambda name: (ROOT / "pages" / f"_{name}.html").read_text(encoding="utf-8")
 SITE_URL = "https://guildia.od.ua/"
 TG_CHANNEL = "https://t.me/yurist_na_antidepresantah"
 
+# Коди підтвердження власника сайту: verify.json {"google": "...", "bing": "..."} (відкриті, не секретні)
+try:
+    _v = __import__("json").loads((ROOT / "verify.json").read_text(encoding="utf-8"))
+except Exception:
+    _v = {}
+VERIFY = "".join(f'<meta name="{n}" content="{_v[k]}">\n' for k, n in (("google", "google-site-verification"), ("bing", "msvalidate.01")) if _v.get(k))
+
 NAV = [("index.html", "Головна"), ("pro-nas.html", "Про нас"), ("diialnist.html", "Діяльність"), ("novyny.html", "Новини"), ("zvity.html", "Розслідування"),
        ("dopomoha.html", "Допомога"), ("kontakty.html", "Контакти")]
 
@@ -68,7 +75,8 @@ def render(file, title, desc, body, extra_head="", og_type="website", og_image=N
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
-{extra_head}
+<link rel="alternate" type="application/rss+xml" title="Південна правозахисна гільдія" href="{SITE_URL}feed.xml">
+{VERIFY}{extra_head}
 </head>
 <body>
 <header>
@@ -89,7 +97,7 @@ def render(file, title, desc, body, extra_head="", og_type="website", og_image=N
 <footer>
   <div class="wrap foot">
     <a class="brand" href="index.html"><img src="assets/emblem.png" alt="" style="width:30px"><span><b>Південна</b><small>правозахисна гільдія</small></span></a>
-    <span>ГО «Південна правозахисна гільдія» · запис у Реєстрі № 1449660 від 29.10.2015 · <a href="{TG_CHANNEL}" target="_blank" rel="noopener">Telegram</a> · <a href="rezultaty.html">Результати</a> · <a href="dokumenty.html">Документи від влади</a> · <a href="movchun.html">Пан Мовчун</a> · <a href="privatnist.html">Персональні дані</a> · © <span id="y">2026</span></span>
+    <span>ГО «Південна правозахисна гільдія» · запис у Реєстрі № 1449660 від 29.10.2015 · <a href="{TG_CHANNEL}" target="_blank" rel="noopener">Telegram</a> · <a href="rezultaty.html">Результати</a> · <a href="dokumenty.html">Документи від влади</a> · <a href="movchun.html">Пан Мовчун</a> · <a href="porady.html">Поради</a> · <a href="arkhiv.html">Архів новин</a> · <a href="privatnist.html">Персональні дані</a> · © <span id="y">2026</span></span>
   </div>
 </footer>
 <script src="assets/main.js"></script>
@@ -108,6 +116,12 @@ def render(file, title, desc, body, extra_head="", og_type="website", og_image=N
     (ROOT / file).write_text(html, encoding="utf-8")
     print("✓", file)
 
+
+import porady
+
+PORADY_LINKS = ('<section id="porady" style="padding-top:0"><div class="wrap" style="max-width:860px"><span class="eyebrow">Поради</span>'
+                '<h2 style="margin-top:14px">Як діяти самостійно</h2><ul>'
+                + "".join(f'<li style="margin:10px 0"><a href="{f}">{t}</a></li>' for f, t, *_ in porady.PAGES) + "</ul></div></section>\n")
 
 import re as _re
 DOCS = _re.sub(r'<div class="contact-list reveal">.*?</div>\n', '', P("contacts"), count=1, flags=_re.S) \
@@ -135,7 +149,7 @@ render("diialnist.html", "Діяльність",
 render("novyny.html", "Новини",
        "Правові новини Одеси та Півдня України від ГО «Південна правозахисна гільдія»: суди, права людини, рішення влади.",
        page_hero("Новини", "Новини гільдії", "Правові новини Одеси та Півдня",
-                 "Головні рішення судів, дії влади й порушення прав людини — з поясненням, що це означає для вас. Оновлюється щогодини.")
+                 "Головні рішення судів, дії влади й порушення прав людини — з поясненням, що це означає для вас. Оновлюється щотижня.")
        + P("news"))
 
 render("zvity.html", "Розслідування та звіти",
@@ -185,7 +199,7 @@ render("dopomoha.html", "Правова допомога",
        "Як отримати правову допомогу від ГО «Південна правозахисна гільдія»: звернення, Telegram-бот, відповіді на часті питання.",
        page_hero("Допомога", "Правова допомога", "Ми поруч, коли система не чує",
                  "Опишіть ситуацію — юристи гільдії підкажуть, що робити далі. Суспільно важливі справи беремо на системний супровід.")
-       + P("help").replace('style="padding-top:0"', '') + P("addbot") + P("faq"))
+       + P("help").replace('style="padding-top:0"', '') + PORADY_LINKS + P("addbot") + P("faq"))
 
 render("kontakty.html", "Контакти",
        "Контакти ГО «Південна правозахисна гільдія»: Одеса, вул. Бугаївська, 21, офіс 701; guildia.odessa@gmail.com.",
